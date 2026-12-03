@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriNova AI - Smart Agriculture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">🌱 AgriNova AI</a>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#weather">Weather</a>
+        <a href="#crop">Crop Guide</a>
+        <a href="#plant-health">Plant Health</a>
+        <a href="#irrigation">Irrigation</a>
+        <a href="#assistant">Assistant</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="eyebrow">SMART FARMING • BETTER FUTURE</p>
+        <h1>Welcome to <span>AgriNova AI</span></h1>
+        <h2>Smart Agriculture for a Better Tomorrow</h2>
+        <p>
+            AgriNova AI helps farmers explore crop recommendations,
+            weather information, plant health guidance and smart
+            irrigation through one simple platform.
+        </p>
+        <a href="#features" class="main-button">Explore Features</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+    <div class="section-title">
+        <h2>Our Smart Farming Features</h2>
+        <p>Technology that supports better farming decisions.</p>
+    </div>
+
+    <div class="feature-grid">
+        <article class="feature-card">
+            <div class="feature-icon">🌾</div>
+            <h3>Crop Recommendation</h3>
+            <p>Explore suitable crops using soil and climate inputs.</p>
+            <a href="#crop">Explore →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🌤️</div>
+            <h3>Weather Dashboard</h3>
+            <p>View illustrative weather information for selected cities.</p>
+            <a href="#weather">Explore →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🍃</div>
+            <h3>Plant Health Guide</h3>
+            <p>Preview plant images and explore common symptom guidance.</p>
+            <a href="#plant-health">Explore →</a>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">💧</div>
+            <h3>Smart Irrigation</h3>
+            <p>Get basic watering suggestions from your entered values.</p>
+            <a href="#irrigation">Explore →</a>
+        </article>
+    </div>
+</section>
+
+<!-- WEATHER -->
+<section class="section light-section" id="weather">
+    <div class="section-title">
+        <h2>Weather Dashboard</h2>
+        <p>Select a city to view sample weather information.</p>
+    </div>
+
+    <div class="weather-box">
+        <label for="citySelect">Choose City</label>
+        <select id="citySelect">
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Visakhapatnam">Visakhapatnam</option>
+            <option value="Pune">Pune</option>
+            <option value="Srinagar">Srinagar</option>
+        </select>
+
+        <button type="button" onclick="showWeather()">Check Weather</button>
+
+        <div class="weather-result" id="weatherResult" aria-live="polite">
+            <h3>Hyderabad</h3>
+            <p>Temperature: 28°C</p>
+            <p>Humidity: 55%</p>
+            <p>Rainfall: 5 mm</p>
+            <p>Condition: Partly Cloudy</p>
+        </div>
+
+        <p class="notice">
+            Note: These are illustrative sample values, not live weather
+            readings or forecasts.
+        </p>
+    </div>
+</section>
+
+<!-- CROP RECOMMENDATION -->
+<section class="section" id="crop">
+    <div class="section-title">
+        <h2>AI Crop Recommendation</h2>
+        <p>Enter soil and climate values to explore suitable crops.</p>
+    </div>
+
+    <div class="crop-container">
+        <form id="cropForm" class="crop-form">
+
+            <div class="form-grid">
+                <div>
+                    <label for="nitrogen">Nitrogen (N)</label>
+                    <input type="number" id="nitrogen" min="0" max="300"
+                           placeholder="Example: 70" required>
+                </div>
+
+                <div>
+                    <label for="phosphorus">Phosphorus (P)</label>
+                    <input type="number" id="phosphorus" min="0" max="300"
+                           placeholder="Example: 45" required>
+                </div>
+
+                <div>
+                    <label for="potassium">Potassium (K)</label>
+                    <input type="number" id="potassium" min="0" max="300"
+                           placeholder="Example: 40" required>
+                </div>
+
+                <div>
+                    <label for="temperature">Temperature (°C)</label>
+                    <input type="number" id="temperature" min="-20" max="70"
+                           step="any" placeholder="Example: 28" required>
+                </div>
+
+                <div>
+                    <label for="humidity">Humidity (%)</label>
+                    <input type="number" id="humidity" min="0" max="100"
+                           step="any" placeholder="Example: 80" required>
+                </div>
+
+                <div>
+                    <label for="ph">Soil pH (0–14)</label>
+                    <input type="number" id="ph" min="0" max="14"
+                           step="0.1" placeholder="Example: 6.5" required>
+                </div>
+
+                <div>
+                    <label for="rainfall">Rainfall (mm)</label>
+                    <input type="number" id="rainfall" min="0" max="1000"
+                           step="any" placeholder="Example: 180" required>
+                </div>
+            </div>
+
+            <button type="submit">Get Crop Recommendation</button>
+        </form>
+
+        <div id="rangeResults" class="range-results"></div>
+        <div id="cropResult" class="crop-result" aria-live="polite">
+            Your crop recommendations will appear here.
+        </div>
+    </div>
+
+    <p class="notice">
+        Educational demonstration only. Crop suitability depends on
+        local soil testing, crop variety, season, irrigation and expert advice.
+        The displayed score is not a probability or yield prediction.
+    </p>
+</section>
+
+<!-- PLANT HEALTH -->
+<section class="section light-section" id="plant-health">
+    <div class="section-title">
+        <h2>Plant Health Guide</h2>
+        <p>Upload a plant image and select a visible symptom to explore possible causes.</p>
+    </div>
+
+    <div class="health-container">
+        <div class="health-card">
+            <h3>Upload Plant Image</h3>
+            <input type="file" id="plantImage" accept="image/*">
+            <img id="imagePreview" alt="Plant image preview">
+
+            <p class="notice">
+                Image preview only. This version does not automatically
+                identify plant diseases from photographs.
+            </p>
+        </div>
+
+        <div class="health-card">
+            <h3>Select a Symptom</h3>
+
+            <label for="plantSymptom">What do you observe?</label>
+            <select id="plantSymptom">
+                <option value="">Choose a symptom</option>
+                <option value="spots">Spots on leaves</option>
+                <option value="yellow">Yellow leaves</option>
+                <option value="powder">White powder-like layer</option>
+                <option value="wilting">Wilting leaves</option>
+                <option value="holes">Holes in leaves</option>
+                <option value="none">No visible symptoms</option>
+            </select>
+
+            <button type="button" id="symptomButton">Check Symptoms</button>
+            <div id="diseaseResult" class="result-box" aria-live="polite">
+                Possible causes will appear here.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IRRIGATION GUIDE -->
+<section class="section" id="irrigation">
+    <div class="section-title">
+        <h2>Smart Irrigation Guide</h2>
+        <p>Learn how to use water efficiently in agriculture.</p>
+    </div>
+
+    <div class="irrigation-guide">
+        <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200"
+            alt="Green agricultural field"
+            loading="lazy"
+        >
+
+        <div class="guide-content">
+            <h3>Save Water, Grow Better</h3>
+            <p>
+                Smart irrigation means supplying water to crops according
+                to their needs. It can help reduce water wastage and
+                support healthy crop growth.
+            </p>
+
+            <div class="guide-points">
+                <p>💧 Check soil moisture before watering.</p>
+                <p>🌱 Consider the crop and its growth stage.</p>
+                <p>🌧️ Consider recent and expected rainfall.</p>
+                <p>⏰ Water at suitable times to reduce evaporation.</p>
+                <p>🚿 Drip irrigation can deliver water near plant roots.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- IRRIGATION CALCULATOR -->
+    <div class="irrigation-tool">
+        <h3>Smart Irrigation Assistant</h3>
+        <p>Enter the details to receive a basic watering suggestion.</p>
+
+        <div class="form-grid">
+            <div>
+                <label for="irrigationCrop">Select Crop</label>
+                <select id="irrigationCrop">
+                    <option value="rice">Rice</option>
+                    <option value="wheat">Wheat</option>
+                    <option value="maize">Maize</option>
+                    <option value="cotton">Cotton</option>
+                    <option value="millets">Millets</option>
+                    <option value="vegetables">Vegetables</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="soilMoisture">Soil Moisture (%)</label>
+                <input type="number" id="soilMoisture" min="0" max="100"
+                       placeholder="Example: 30">
+            </div>
+
+            <div>
+                <label for="irrigationTemp">Temperature (°C)</label>
+                <input type="number" id="irrigationTemp" min="-20" max="70"
+                       placeholder="Example: 32">
+            </div>
+
+            <div>
+                <label for="irrigationRain">Expected Rainfall (mm)</label>
+                <input type="number" id="irrigationRain" min="0" max="1000"
+                       placeholder="Example: 5">
+            </div>
+        </div>
+
+        <button type="button" id="irrigationButton">Check Irrigation</button>
+
+        <div id="irrigationResult" class="result-box" aria-live="polite">
+            Your irrigation recommendation will appear here.
+        </div>
+
+        <p class="notice">
+            This is a basic educational guide, not an automatic irrigation
+            controller. Moisture sensor calibration and crop-specific
+            recommendations are needed for field use.
+        </p>
+    </div>
+</section>
+
+<!-- FARMING ASSISTANT -->
+<section class="section light-section" id="assistant">
+    <div class="section-title">
+        <h2>AgriNova Farming Assistant</h2>
+        <p>Ask simple questions about farming.</p>
+    </div>
+
+    <div class="chat-box">
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+            <div class="bot-message">
+                Hello! Welcome to AgriNova AI. Ask me about crops,
+                irrigation, soil or plant care.
+            </div>
+        </div>
+
+        <div class="chat-controls">
+            <input type="text" id="chatInput"
+                   placeholder="Type your farming question...">
+            <button type="button" id="chatButton">Send</button>
+        </div>
+    </div>
+
+    <p class="notice">
+        The assistant uses predefined responses in this demonstration;
+        it is not connected to a live AI service.
+    </p>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <h2>About AgriNova AI</h2>
+    <p>
+        AgriNova AI is an educational smart agriculture project designed
+        to demonstrate how technology can support farmers through crop
+        guidance, weather information, plant health awareness and
+        irrigation suggestions.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 AgriNova AI | Smart Agriculture for a Better Tomorrow</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
